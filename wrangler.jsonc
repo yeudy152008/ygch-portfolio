@@ -2,6 +2,11 @@
   // Configuración de Cloudflare Workers para servir el sitio estático
   "name": "ygch-portfolio",
   "compatibility_date": "2026-11-27",
+
+  // El sitio solo debe responder en ygch.dev, no en *.workers.dev
+  "workers_dev": false,
+  "preview_urls": false,
+
   "assets": {
     // Carpeta que genera "npm run build"
     "directory": "./dist"
