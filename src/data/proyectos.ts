@@ -31,13 +31,22 @@ export interface VisualSesion {
   nota: string;
 }
 
+// Visual "orden": pasos del flujo + comprobante térmico de ejemplo
+export interface VisualOrden {
+  tipo: 'orden';
+  titulo: string;
+  pasos: { etiqueta: string; color: Color }[];
+  comprobante: { k: string; v: string }[];
+  nota: string;
+}
+
 export interface ProyectoDestacado {
   estado: string;
   titulo: string;
   descripcion: string;
   etiquetas: string[];
   tecnologias: string;
-  visual: VisualTraza | VisualSesion;
+  visual: VisualTraza | VisualSesion | VisualOrden;
   diagrama: Diagrama;
 }
 
@@ -110,14 +119,43 @@ export const destacados: ProyectoDestacado[] = [
       nota: 'corre en la infraestructura de la institución',
     },
   },
-];
-
-export const secundarios = [
   {
     estado: 'instalación local',
     titulo: 'SmartLab OS',
     descripcion:
-      'Sistema de órdenes de trabajo para un centro de servicio técnico: recepción, seguimiento y entrega de equipos, con impresión de comprobantes.',
+      'Sistema de órdenes de trabajo para un centro de servicio técnico: recepción, seguimiento y entrega de equipos, con impresión de comprobantes en impresora térmica. Instalado localmente en la tienda como aplicación web progresiva.',
+    etiquetas: ['órdenes de trabajo', 'PWA', 'impresión térmica', 'instalación local'],
     tecnologias: 'Angular · .NET / C# · SQL Server',
+    visual: {
+      tipo: 'orden',
+      titulo: 'flujo de una orden de trabajo',
+      pasos: [
+        { etiqueta: 'Recepción del equipo → orden nueva', color: 'accent' },
+        { etiqueta: 'Diagnóstico y reparación', color: 'blue' },
+        { etiqueta: 'Seguimiento del estado', color: 'blue' },
+        { etiqueta: 'Entrega → comprobante impreso', color: 'purple' },
+      ],
+      comprobante: [
+        { k: 'ORDEN', v: '#0001' },
+        { k: 'EQUIPO', v: 'Laptop' },
+        { k: 'ESTADO', v: 'En reparación' },
+        { k: 'INGRESO', v: '27/11/2026' },
+      ],
+      nota: 'ilustrativo · sin datos reales',
+    },
+    diagrama: {
+      titulo: 'arquitectura · instalación local',
+      nodos: [
+        { icono: 'browser', lineas: ['Navegador', 'PWA'], color: 'accent' },
+        { icono: 'code', lineas: ['Angular'], color: 'blue' },
+        { icono: 'server', lineas: ['API .NET'], color: 'purple' },
+        { icono: 'db', lineas: ['SQL Server'], color: 'purple' },
+        { icono: 'printer', lineas: ['Impresora', 'térmica'], color: 'accent' },
+      ],
+      nota: 'instalación local en la tienda',
+    },
   },
 ];
+
+// Proyectos en formato de tarjeta sencilla (vacío por ahora)
+export const secundarios: { estado: string; titulo: string; descripcion: string; tecnologias: string }[] = [];

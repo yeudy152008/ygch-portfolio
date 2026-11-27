@@ -56,6 +56,25 @@ const v = p.visual;
       </>
     )}
 
+    {v.tipo === 'orden' && (
+      <>
+        <ol class="pasos">
+          {v.pasos.map((paso, i) => (
+            <li style={`--c: var(--${paso.color})`}>
+              <span class="num">{i + 1}</span>{paso.etiqueta}
+            </li>
+          ))}
+        </ol>
+        <div class="comprobante">
+          <span class="ctitulo">— comprobante de servicio —</span>
+          {v.comprobante.map((c) => (
+            <span class="cfila"><span class="ck">{c.k}</span><span>{c.v}</span></span>
+          ))}
+          <span class="ccorte" aria-hidden="true"></span>
+        </div>
+      </>
+    )}
+
     <p class="vnota">{v.nota}</p>
   </div>
 
@@ -127,5 +146,23 @@ const v = p.visual;
     overflow-x: auto;
   }
   .consulta { color: var(--muted); }
+
+  /* Comprobante térmico de ejemplo */
+  .comprobante {
+    align-self: flex-start;
+    width: 100%;
+    max-width: 260px;
+    background: var(--bg);
+    border: 1px dashed #3A4555;
+    border-radius: 4px;
+    padding: 12px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ctitulo { color: var(--muted); text-align: center; margin-bottom: 4px; }
+  .cfila { display: flex; justify-content: space-between; gap: 12px; }
+  .ck { color: var(--muted); }
+  .ccorte { margin-top: 6px; border-top: 1px dashed #3A4555; }
   .log { white-space: nowrap; }
 </style>
