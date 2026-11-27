@@ -1,0 +1,137 @@
+---
+// Datos del panel de estado
+const info = [
+  { k: 'region', v: 'Costa Rica (UTC-6)' },
+  { k: 'host', v: 'Santa Rosa de Poás' },
+  { k: 'proyectos', v: 'Desarrollos YGCH' },
+  { k: 'cert', v: 'Dynatrace Associate' },
+];
+
+const metricas = [
+  { k: 'experiencia', v: '4 años' },
+  { k: 'sector', v: 'Banca' },
+  { k: 'plataforma', v: 'Dynatrace' },
+  { k: 'alcance', v: 'Centroamérica' },
+];
+---
+
+<section id="inicio" class="container hero">
+  <div class="hero-text">
+    <p class="kicker mono">● observabilidad · rendimiento de aplicaciones · desarrollo</p>
+    <h1>Yeudy Gómez Chaves</h1>
+    <p class="lead">
+      Especialista en observabilidad y rendimiento de aplicaciones con Dynatrace.
+      Implemento soluciones de monitoreo de punta a punta que permiten detectar,
+      diagnosticar y resolver incidentes antes de que impacten al negocio.
+    </p>
+    <div class="actions">
+      <a href="#contacto" class="btn btn-primary">Contactar</a>
+      <a href="#proyectos" class="btn btn-outline">Ver proyectos</a>
+    </div>
+  </div>
+
+  <aside class="panel card" aria-label="Resumen">
+    <div class="panel-head mono">
+      <span>service · yeudy-gomez</span>
+      <span class="ok">● Disponible</span>
+    </div>
+
+    <div class="panel-info">
+      <!-- Cuando tengas foto: <img class="foto" src="/foto.jpg" alt="Yeudy Gómez Chaves" /> -->
+      <div class="foto mono" aria-hidden="true">YGCH</div>
+      <dl class="mono">
+        {info.map((i) => (
+          <div><dt>{i.k}</dt><dd>{i.v}</dd></div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="metricas">
+      {metricas.map((m) => (
+        <div class="metrica">
+          <p class="mono">{m.k}</p>
+          <p class="valor">{m.v}</p>
+        </div>
+      ))}
+    </div>
+  </aside>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+    padding-block: 88px 96px;
+  }
+  .hero-text {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .kicker { font-size: 14px; color: var(--accent); }
+  h1 { font-size: clamp(42px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.02em; }
+  .lead { font-size: 22px; line-height: 1.45; color: var(--text-2); max-width: 620px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+
+  /* Panel de estado */
+  .panel { flex: 1 1 380px; max-width: 480px; overflow: hidden; }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .ok { color: var(--accent); }
+
+  .panel-info {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .foto {
+    width: 84px;
+    height: 84px;
+    flex: none;
+    border-radius: 12px;
+    border: 1px solid rgba(61, 220, 151, 0.35);
+    background: var(--bg-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    object-fit: cover; /* para cuando sea una <img> */
+  }
+  dl { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  dl div { display: flex; gap: 8px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--text-2); }
+
+  .metricas {
+    container-type: inline-size; /* permite medir el ancho del panel */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .metrica { background: var(--bg-panel); padding: 16px 18px; }
+  .metrica .mono { font-size: 12px; color: var(--muted); }
+  .valor {
+    margin-top: 2px;
+    font-family: var(--font-head);
+    /* 5% del ancho del panel: mín. 17px, máx. 24px */
+    font-size: clamp(17px, 5cqi, 24px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

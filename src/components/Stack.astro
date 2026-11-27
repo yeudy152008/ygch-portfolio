@@ -1,0 +1,69 @@
+---
+import Icono from './Icono.astro';
+import Ilustracion from './Ilustracion.astro';
+import { stack } from '../data/stack';
+---
+
+<section id="stack" class="seccion">
+  <div class="container bloque">
+    <div>
+      <p class="section-label">02 · stack</p>
+      <h2 class="section-title">Competencias técnicas</h2>
+    </div>
+
+    <div class="grupos">
+      {stack.map((g) => (
+        <div class="grupo card">
+          <div class="dibujo">
+            <Ilustracion nombre={g.ilustracion} />
+          </div>
+          <div class="cabecera mono">
+            <span class="nombre">
+              <span class="icono"><Icono nombre={g.icono} /></span>
+              {g.nombre}
+            </span>
+            <span class="ok">● healthy</span>
+          </div>
+          <p class="items">{g.items.join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccion { border-top: 1px solid var(--border-soft); }
+  .bloque { display: flex; flex-direction: column; gap: 36px; padding-block: 88px; }
+  .grupos { display: flex; flex-wrap: wrap; gap: 16px; }
+  .grupo {
+    flex: 1 1 340px;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dibujo {
+    background: var(--bg-deep);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 14px 10px;
+    margin-bottom: 6px;
+  }
+  .dibujo :global(svg) { display: block; width: 100%; height: auto; max-height: 110px; opacity: 0.9; }
+  .cabecera { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .nombre { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+  .icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--bg-deep);
+    border: 1px solid #2A3341;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  .ok { color: var(--accent); }
+  .items { color: var(--text-3); font-size: 15px; }
+</style>

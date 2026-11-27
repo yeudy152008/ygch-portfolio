@@ -1,0 +1,9 @@
+{
+  // Configuración de Cloudflare Workers para servir el sitio estático
+  "name": "ygch-portfolio",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    // Carpeta que genera "npm run build"
+    "directory": "./dist"
+  }
+}

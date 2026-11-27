@@ -1,0 +1,90 @@
+---
+// Ilustraciones de línea con el estilo del sitio:
+// azul = estructura, verde = datos, morado = conexiones.
+// Uso: <Ilustracion nombre="observabilidad" />
+interface Props {
+  nombre: string;
+  class?: string;
+}
+
+const { nombre, class: clase } = Astro.props;
+
+const A = '#8FB4FF'; // azul
+const V = '#3DDC97'; // verde
+const M = '#B9A6FF'; // morado
+
+// Barra superior de "ventana" reutilizada en varios dibujos
+const ventana = `
+  <rect x="20" y="10" width="200" height="80" rx="8"/>
+  <path d="M20 26h200"/>
+  <circle cx="32" cy="18" r="2"/><circle cx="41" cy="18" r="2"/>`;
+
+const dibujos: Record<string, { viewBox: string; svg: string }> = {
+  observabilidad: {
+    viewBox: '0 0 240 100',
+    svg: `
+      <g stroke="${A}" stroke-width="1.4">${ventana}
+        <rect x="32" y="36" width="84" height="42" rx="5"/>
+        <rect x="126" y="36" width="82" height="42" rx="5"/>
+      </g>
+      <path d="M40 68l12-10 10 5 14-15 12 8 16-11" stroke="${V}" stroke-width="1.8"/>
+      <path d="M138 72v-10M150 72v-20M162 72v-14M174 72v-24M186 72v-8M198 72v-16" stroke="${V}" stroke-width="1.8"/>`,
+  },
+  desarrollo: {
+    viewBox: '0 0 240 100',
+    svg: `
+      <g stroke="${A}" stroke-width="1.4">${ventana}</g>
+      <path d="M46 46l-12 12 12 12M194 46l12 12-12 12" stroke="${V}" stroke-width="1.8"/>
+      <g stroke="${M}" stroke-width="1.4">
+        <path d="M62 40h56M74 52h88M74 64h48M62 76h36"/>
+      </g>
+      <path d="M128 64h30" stroke="${V}" stroke-width="1.4"/>`,
+  },
+  cloud: {
+    viewBox: '0 0 240 100',
+    svg: `
+      <path d="M96 44h48a13 13 0 0 0 0-26 19 19 0 0 0-36-5 13 13 0 0 0-12 31z" stroke="${A}" stroke-width="1.4"/>
+      <g stroke="${M}" stroke-width="1.4" stroke-dasharray="4 5">
+        <path d="M110 44L55 66M120 44v22M130 44l55 22"/>
+      </g>
+      <g stroke="${A}" stroke-width="1.4">
+        <rect x="38" y="66" width="34" height="24" rx="4"/>
+        <rect x="103" y="66" width="34" height="24" rx="4"/>
+        <rect x="168" y="66" width="34" height="24" rx="4"/>
+      </g>
+      <path d="M45 78h.01M110 78h.01M175 78h.01" stroke="${V}" stroke-width="3"/>`,
+  },
+  alerta: {
+    viewBox: '0 0 320 200',
+    svg: `
+      <g stroke="${A}" stroke-width="1.4">
+        <circle cx="110" cy="58" r="4"/>
+        <path d="M80 126V96a30 30 0 0 1 60 0v30l10 12H70z"/>
+        <path d="M100 146a10 10 0 0 0 20 0"/>
+        <rect x="236" y="26" width="44" height="74" rx="8"/>
+        <path d="M250 90h16"/>
+        <rect x="226" y="128" width="64" height="44" rx="5"/>
+        <path d="M226 133l32 22 32-22"/>
+      </g>
+      <path d="M160 82a26 26 0 0 1 0 36M172 72a40 40 0 0 1 0 56" stroke="${V}" stroke-width="1.8"/>
+      <g stroke="${M}" stroke-width="1.4" stroke-dasharray="4 6">
+        <path d="M192 90l40-24M192 110l32 30"/>
+      </g>
+      <path d="M246 48l8 8 8-14M246 64h22" stroke="${V}" stroke-width="1.6"/>`,
+  },
+};
+
+const d = dibujos[nombre];
+---
+
+{d && (
+  <svg
+    class={clase}
+    aria-hidden="true"
+    viewBox={d.viewBox}
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    set:html={d.svg}
+  />
+)}

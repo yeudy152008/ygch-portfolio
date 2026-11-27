@@ -1,0 +1,97 @@
+---
+import { experiencia, otraExperiencia } from '../data/experiencia';
+
+const total = experiencia.length + 1; // +1 por la línea DEBUG
+---
+
+<section id="experiencia" class="seccion">
+  <div class="container bloque">
+    <div>
+      <p class="section-label">03 · logs</p>
+      <h2 class="section-title">Experiencia</h2>
+    </div>
+
+    <div class="consola">
+      <div class="barra mono">
+        <span>fetch logs | filter source == "carrera" | sort timestamp desc</span>
+        <span>{total} registros</span>
+      </div>
+
+      {experiencia.map((e) => (
+        <div class="linea" style={`--c: var(--${e.color})`}>
+          <div class="meta mono">
+            <span class="nivel">INFO</span>
+            <span class="periodo">{e.periodo}</span>
+          </div>
+          <div class="detalle">
+            <h3>{e.puesto} · {e.empresa}</h3>
+            <p>{e.descripcion}</p>
+            {e.tecnologias && <p class="tec mono">{e.tecnologias}</p>}
+          </div>
+        </div>
+      ))}
+
+      <div class="linea" style="--c: var(--text-3)">
+        <div class="meta mono">
+          <span class="nivel">DEBUG</span>
+          <span class="periodo">antes</span>
+        </div>
+        <div class="detalle">
+          <h3 class="otra">Otra experiencia laboral</h3>
+          <div class="chips">
+            {otraExperiencia.map((t) => <span class="chip mono">{t}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccion { border-top: 1px solid var(--border-soft); }
+  .bloque { display: flex; flex-direction: column; gap: 36px; padding-block: 88px; }
+
+  .consola {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .linea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    padding: 22px 20px;
+    border-bottom: 1px solid #161C25;
+  }
+  .linea:last-child { border-bottom: none; }
+  .meta { flex: 1 1 180px; display: flex; gap: 10px; align-items: baseline; font-size: 13px; }
+  .nivel { color: var(--c); font-weight: 600; }
+  .periodo { color: var(--muted); }
+
+  .detalle { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  h3 { font-size: 20px; }
+  .detalle p { color: var(--text-3); font-size: 15px; }
+  .tec { margin-top: 4px; font-size: 12px; color: var(--c) !important; }
+
+  .otra { font-size: 17px; color: var(--text-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip {
+    border: 1px solid #2A3341;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+</style>

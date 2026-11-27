@@ -1,0 +1,93 @@
+:root {
+  /* Colores */
+  --bg: #0A0D12;          /* fondo general */
+  --bg-panel: #10151D;    /* tarjetas */
+  --bg-deep: #0D1117;     /* header, footer, bloques de código */
+  --border: #1F2733;
+  --border-soft: #1A212B;
+  --text: #E4E8EE;
+  --text-2: #C1C9D4;
+  --text-3: #9AA5B4;
+  --muted: #7A8595;
+  --accent: #3DDC97;      /* verde "estado OK" */
+  --blue: #8FB4FF;
+  --purple: #B9A6FF;
+
+  /* Tipografías */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-head: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --max-width: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.15; }
+p { margin: 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: #8EF0C3; }
+
+/* Que los saltos del menú no queden debajo del header fijo */
+section { scroll-margin-top: 72px; }
+
+/* Contenedor centrado reutilizable */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: 32px;
+}
+
+/* Texto monoespaciado (etiquetas tipo terminal) */
+.mono { font-family: var(--font-mono); }
+
+/* Etiqueta pequeña: "RUM", "trazas distribuidas", etc. */
+.tag {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* Tarjeta base */
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Botones */
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #04130C; }
+.btn-primary:hover { color: #04130C; filter: brightness(1.1); }
+.btn-outline { border: 1px solid #2A3341; color: var(--text); font-weight: 500; }
+.btn-outline:hover { color: var(--text); border-color: var(--muted); }
+
+/* Encabezado de cada sección: "02 · stack" + título */
+.section-label { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.section-title { font-size: 36px; }
+
+@media (max-width: 640px) {
+  .container { padding-inline: 20px; }
+  .section-title { font-size: 30px; }
+}

@@ -1,0 +1,66 @@
+---
+// Sección "Sobre mí" con la ilustración del monitor y nodos
+---
+
+<section id="sobre-mi" class="seccion">
+  <div class="container fila">
+    <div class="encabezado">
+      <p class="section-label">01 · sobre-mi</p>
+      <h2 class="section-title">Sobre mí</h2>
+
+      <svg class="ilustracion" aria-hidden="true" viewBox="0 0 560 420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#8FB4FF" stroke-width="1.4">
+          <rect x="150" y="70" width="300" height="190" rx="12" />
+          <path d="M270 260v40M230 300h80" />
+          <path d="M150 100h300" />
+          <circle cx="168" cy="85" r="3" /><circle cx="180" cy="85" r="3" />
+          <rect x="172" y="120" width="120" height="56" rx="6" />
+          <rect x="306" y="120" width="122" height="56" rx="6" />
+          <path d="M172 196h256M172 214h180M172 232h220" />
+        </g>
+        <path d="M182 160l18-14 16 8 20-22 18 12 22-16" stroke="#3DDC97" stroke-width="2" />
+        <path d="M316 162h14v-14h14v-10h14v24h14v-18h14v18h14" stroke="#3DDC97" stroke-width="2" />
+        <g stroke="#B9A6FF" stroke-width="1.4">
+          <circle cx="60" cy="90" r="16" /><circle cx="70" cy="250" r="16" />
+          <circle cx="520" cy="70" r="16" /><circle cx="530" cy="240" r="16" />
+          <circle cx="420" cy="370" r="16" /><circle cx="110" cy="370" r="16" />
+          <path d="M76 92l74 18M84 244l66-24M504 74l-54 20M514 236l-64-16M410 356l-60-56M124 360l106-60" stroke-dasharray="4 6" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="texto">
+      <p>
+        Implemento soluciones de observabilidad con Dynatrace para entidades financieras de Centroamérica.
+        Desde 2022 diseño el monitoreo de aplicaciones e infraestructura, construyo dashboards y alertas,
+        y analizo incidentes hasta identificar su causa raíz.
+      </p>
+      <p>
+        Mi enfoque es lograr visibilidad de punta a punta: desde la experiencia del usuario en el navegador,
+        pasando por los servicios y las bases de datos, hasta las métricas de negocio que importan a la organización.
+      </p>
+      <p>
+        En paralelo desarrollo proyectos independientes bajo la marca <strong>Desarrollos YGCH</strong> con
+        Angular, .NET y AWS, aplicando esas mismas prácticas desde el diseño. Actualmente curso la etapa final
+        de Ingeniería de Sistemas Computacionales en la Universidad Tecnológica Costarricense.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccion { border-top: 1px solid var(--border-soft); }
+  .fila { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 88px; }
+  .encabezado { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; }
+  .ilustracion { width: 100%; max-width: 340px; margin-top: 24px; opacity: 0.85; }
+  .texto {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: var(--text-2);
+    font-size: 18px;
+  }
+  strong { color: var(--text); }
+</style>

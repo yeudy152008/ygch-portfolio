@@ -1,0 +1,48 @@
+---
+import ProyectoDestacado from './ProyectoDestacado.astro';
+import { destacados, secundarios } from '../data/proyectos';
+---
+
+<section id="proyectos" class="seccion">
+  <div class="container bloque">
+    <div>
+      <p class="section-label">04 · proyectos</p>
+      <h2 class="section-title">Proyectos</h2>
+      <p class="subtitulo">Proyectos independientes desarrollados bajo la marca Desarrollos YGCH</p>
+    </div>
+
+    {destacados.map((p, i) => (
+      <ProyectoDestacado proyecto={p} invertido={i % 2 === 1} />
+    ))}
+
+    {secundarios.map((p) => (
+      <article class="secundario card">
+        <div class="info">
+          <p class="estado mono">● {p.estado}</p>
+          <h3>{p.titulo}</h3>
+          <p class="desc">{p.descripcion}</p>
+        </div>
+        <p class="tec mono">{p.tecnologias}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .seccion { border-top: 1px solid var(--border-soft); }
+  .bloque { display: flex; flex-direction: column; gap: 36px; padding-block: 88px; }
+  .subtitulo { margin-top: 8px; color: var(--text-3); font-size: 16px; }
+
+  .secundario {
+    padding: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    align-items: center;
+  }
+  .info { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .estado { font-size: 12px; color: var(--accent); }
+  h3 { font-size: 22px; }
+  .desc { color: var(--text-3); font-size: 15px; }
+  .tec { flex: 1 1 260px; font-size: 13px; font-weight: 600; color: var(--accent); }
+</style>

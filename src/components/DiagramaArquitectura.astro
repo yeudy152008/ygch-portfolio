@@ -1,0 +1,63 @@
+---
+import Icono from './Icono.astro';
+import type { Diagrama } from '../data/proyectos';
+
+interface Props {
+  diagrama: Diagrama;
+}
+
+const { diagrama } = Astro.props;
+---
+
+<div class="diagrama">
+  <p class="titulo mono">{diagrama.titulo}</p>
+
+  <div class="flujo">
+    {diagrama.nodos.map((n, i) => (
+      <>
+        {i > 0 && (
+          <svg class="flecha" aria-hidden="true" width="34" height="12" viewBox="0 0 34 12" fill="none"
+               stroke="#3A4555" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 6h30M26 1l5 5-5 5" />
+          </svg>
+        )}
+        <div class="nodo">
+          <div class="caja" style={`color: var(--${n.color})`}>
+            <Icono nombre={n.icono} tamano={26} />
+          </div>
+          <span class="mono">
+            {n.lineas.map((l, j) => (<>{j > 0 && <br />}{l}</>))}
+          </span>
+        </div>
+      </>
+    ))}
+  </div>
+
+  <p class="nota mono">{diagrama.nota}</p>
+</div>
+
+<style>
+  .diagrama {
+    flex: 1 1 100%;
+    border-top: 1px solid var(--border);
+    padding: 24px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .titulo, .nota { font-size: 12px; color: var(--muted); }
+  .flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 6px; }
+  .flecha { flex: none; margin-bottom: 26px; }
+  .nodo { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 104px; }
+  .caja {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid #2A3341;
+    background: var(--bg-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nodo span { font-size: 12px; line-height: 1.35; color: var(--text-2); text-align: center; }
+</style>

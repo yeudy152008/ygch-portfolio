@@ -1,0 +1,131 @@
+---
+import DiagramaArquitectura from './DiagramaArquitectura.astro';
+import type { ProyectoDestacado } from '../data/proyectos';
+
+interface Props {
+  proyecto: ProyectoDestacado;
+  invertido?: boolean; // true = gráfico a la izquierda
+}
+
+const { proyecto: p, invertido = false } = Astro.props;
+const v = p.visual;
+---
+
+<article class:list={['destacado', 'card', { invertido }]}>
+  <div class="info">
+    <p class="estado mono"><span class="ok">● {p.estado}</span> · proyecto destacado</p>
+    <h3>{p.titulo}</h3>
+    <p class="desc">{p.descripcion}</p>
+    <div class="etiquetas">
+      {p.etiquetas.map((e) => <span class="tag">{e}</span>)}
+    </div>
+    <p class="tec mono">{p.tecnologias}</p>
+  </div>
+
+  <div class="visual mono">
+    <p class="vtitulo">{v.titulo}</p>
+
+    {v.tipo === 'traza' && (
+      <div class="spans">
+        {v.spans.map((s) => (
+          <div class="span" style={`padding-left: ${s.sangria}%`}>
+            <span>{s.etiqueta}</span>
+            <div class="barra" style={`width: ${s.ancho}%; background: var(--${s.color})`} />
+          </div>
+        ))}
+      </div>
+    )}
+
+    {v.tipo === 'sesion' && (
+      <>
+        <ol class="pasos">
+          {v.pasos.map((paso, i) => (
+            <li style={`--c: var(--${paso.color})`}>
+              <span class="num">{i + 1}</span>{paso.etiqueta}
+            </li>
+          ))}
+        </ol>
+        <div class="bitacora">
+          <span class="consulta">{v.consulta}</span>
+          {v.logs.map((l) => (
+            <span class="log">
+              <span style={`color: var(--${l.color})`}>{l.nivel}</span> {l.texto}
+            </span>
+          ))}
+        </div>
+      </>
+    )}
+
+    <p class="vnota">{v.nota}</p>
+  </div>
+
+  <DiagramaArquitectura diagrama={p.diagrama} />
+</article>
+
+<style>
+  .destacado { overflow: hidden; display: flex; flex-wrap: wrap; }
+
+  .info {
+    flex: 999 1 520px;
+    min-width: 0;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .estado { font-size: 12px; color: var(--muted); }
+  .ok { color: var(--accent); }
+  h3 { font-size: 28px; }
+  .desc { color: var(--text-3); }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tec { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+  .visual {
+    flex: 1 1 380px;
+    min-width: 0;
+    background: var(--bg-deep);
+    border-left: 1px solid var(--border);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  /* Versión espejo: el gráfico va primero (a la izquierda) */
+  .invertido .visual { order: -1; border-left: none; border-right: 1px solid var(--border); }
+
+  .vtitulo, .vnota { color: var(--muted); }
+
+  /* Traza */
+  .spans { display: flex; flex-direction: column; gap: 10px; }
+  .span { display: flex; flex-direction: column; gap: 3px; }
+  .barra { height: 10px; border-radius: 3px; }
+
+  /* Sesión segura */
+  .pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .pasos li { display: flex; gap: 10px; align-items: center; }
+  .num {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 6px;
+    border: 1px solid var(--c);
+    color: var(--c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bitacora {
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .consulta { color: var(--muted); }
+  .log { white-space: nowrap; }
+</style>
