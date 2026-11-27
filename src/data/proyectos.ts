@@ -13,30 +13,21 @@ export interface Diagrama {
   nota: string;
 }
 
-// Visual "traza": barras tipo cascada de Dynatrace
-export interface VisualTraza {
-  tipo: 'traza';
-  titulo: string;
-  spans: { etiqueta: string; sangria: number; ancho: number; color: Color }[];
-  nota: string;
+// Un tramo (span) de la traza, como en la vista de cascada de Dynatrace.
+// nivel:  cuánto se mete el texto (0 = raíz, 1 = hijo, 2 = nieto…)
+// inicio: dónde empieza la barra, en % del ancho total
+// ancho:  largo de la barra, en % del ancho total
+export interface Span {
+  etiqueta: string;
+  nivel: number;
+  inicio: number;
+  ancho: number;
+  color: Color;
 }
 
-// Visual "sesión": pasos de seguridad + ejemplo de bitácora
-export interface VisualSesion {
-  tipo: 'sesion';
+export interface Traza {
   titulo: string;
-  pasos: { etiqueta: string; color: Color }[];
-  consulta: string;
-  logs: { nivel: string; texto: string; color: Color }[];
-  nota: string;
-}
-
-// Visual "orden": pasos del flujo + comprobante térmico de ejemplo
-export interface VisualOrden {
-  tipo: 'orden';
-  titulo: string;
-  pasos: { etiqueta: string; color: Color }[];
-  comprobante: { k: string; v: string }[];
+  spans: Span[];
   nota: string;
 }
 
@@ -46,7 +37,7 @@ export interface ProyectoDestacado {
   descripcion: string;
   etiquetas: string[];
   tecnologias: string;
-  visual: VisualTraza | VisualSesion | VisualOrden;
+  traza: Traza;
   diagrama: Diagrama;
 }
 
@@ -58,15 +49,14 @@ export const destacados: ProyectoDestacado[] = [
       'Sistema de gestión para un taller mecánico: órdenes de trabajo, inventario, compras, facturación, roles y bitácoras. Desplegado en AWS con integración y entrega continuas, e instrumentado con Dynatrace de punta a punta. Proyecto de graduación universitaria.',
     etiquetas: ['RUM', 'trazas distribuidas', 'logs', 'business events', 'release monitoring', 'SRG'],
     tecnologias: 'Angular · .NET / C# · SQL Server · AWS · Dynatrace',
-    visual: {
-      tipo: 'traza',
+    traza: {
       titulo: 'traza de una petición',
       spans: [
-        { etiqueta: 'Navegador · RUM', sangria: 0, ancho: 100, color: 'accent' },
-        { etiqueta: 'CloudFront → API Gateway', sangria: 8, ancho: 88, color: 'blue' },
-        { etiqueta: 'Lambda-Gateway · Node.js', sangria: 16, ancho: 72, color: 'blue' },
-        { etiqueta: 'Backend .NET · EC2', sangria: 24, ancho: 58, color: 'purple' },
-        { etiqueta: 'SQL Server · RDS', sangria: 36, ancho: 30, color: 'purple' },
+        { etiqueta: 'Navegador · RUM', nivel: 0, inicio: 0, ancho: 100, color: 'accent' },
+        { etiqueta: 'CloudFront → API Gateway', nivel: 1, inicio: 8, ancho: 81, color: 'blue' },
+        { etiqueta: 'Lambda-Gateway · Node.js', nivel: 2, inicio: 16, ancho: 60, color: 'blue' },
+        { etiqueta: 'Backend .NET · EC2', nivel: 3, inicio: 24, ancho: 44, color: 'purple' },
+        { etiqueta: 'SQL Server · RDS', nivel: 4, inicio: 36, ancho: 19, color: 'purple' },
       ],
       nota: 'ilustrativo · flujo real del sistema',
     },
@@ -90,20 +80,15 @@ export const destacados: ProyectoDestacado[] = [
       'Sistema web para una institución pública que gestiona información sensible. Diseñado con la seguridad y la trazabilidad como base: cada acceso y cada modificación quedan auditados, y cada usuario opera únicamente dentro de los permisos de su rol.',
     etiquetas: ['gestión de expedientes', 'roles y permisos', 'bitácoras de auditoría', 'JWT + refresh token', 'cookies HttpOnly'],
     tecnologias: 'Angular · .NET / C# · SQL Server · IIS',
-    visual: {
-      tipo: 'sesion',
-      titulo: 'flujo de sesión segura',
-      pasos: [
-        { etiqueta: 'Login → token de acceso (15 min)', color: 'accent' },
-        { etiqueta: 'Token de renovación · cookie HttpOnly', color: 'blue' },
-        { etiqueta: 'Autorización por rol y permiso', color: 'blue' },
-        { etiqueta: 'Cada cambio queda en bitácora', color: 'purple' },
-      ],
-      consulta: 'fetch bitacora | sort timestamp desc',
-      logs: [
-        { nivel: 'AUDIT', texto: 'usuario=agente.01 acción=expediente.actualizar', color: 'purple' },
-        { nivel: 'AUDIT', texto: 'usuario=admin acción=rol.permisos.editar', color: 'purple' },
-        { nivel: 'AUTH', texto: 'usuario=agente.02 evento=token.renovado', color: 'blue' },
+    traza: {
+      titulo: 'traza de una consulta protegida',
+      spans: [
+        { etiqueta: 'Navegador · Angular', nivel: 0, inicio: 0, ancho: 100, color: 'accent' },
+        { etiqueta: 'IIS · API .NET', nivel: 1, inicio: 6, ancho: 90, color: 'blue' },
+        { etiqueta: 'Validación de token JWT', nivel: 2, inicio: 10, ancho: 14, color: 'purple' },
+        { etiqueta: 'Autorización por rol', nivel: 2, inicio: 26, ancho: 12, color: 'purple' },
+        { etiqueta: 'SQL Server · consulta', nivel: 2, inicio: 40, ancho: 36, color: 'purple' },
+        { etiqueta: 'Bitácora · registro de auditoría', nivel: 2, inicio: 78, ancho: 14, color: 'accent' },
       ],
       nota: 'ilustrativo · sin datos reales',
     },
@@ -126,20 +111,13 @@ export const destacados: ProyectoDestacado[] = [
       'Sistema de órdenes de trabajo para un centro de servicio técnico: recepción, seguimiento y entrega de equipos, con impresión de comprobantes en impresora térmica. Instalado localmente en la tienda como aplicación web progresiva.',
     etiquetas: ['órdenes de trabajo', 'PWA', 'impresión térmica', 'instalación local'],
     tecnologias: 'Angular · .NET / C# · SQL Server',
-    visual: {
-      tipo: 'orden',
-      titulo: 'flujo de una orden de trabajo',
-      pasos: [
-        { etiqueta: 'Recepción del equipo → orden nueva', color: 'accent' },
-        { etiqueta: 'Diagnóstico y reparación', color: 'blue' },
-        { etiqueta: 'Seguimiento del estado', color: 'blue' },
-        { etiqueta: 'Entrega → comprobante impreso', color: 'purple' },
-      ],
-      comprobante: [
-        { k: 'ORDEN', v: '#0001' },
-        { k: 'EQUIPO', v: 'Laptop' },
-        { k: 'ESTADO', v: 'En reparación' },
-        { k: 'INGRESO', v: '27/11/2026' },
+    traza: {
+      titulo: 'traza de la creación de una orden',
+      spans: [
+        { etiqueta: 'Navegador · PWA', nivel: 0, inicio: 0, ancho: 100, color: 'accent' },
+        { etiqueta: 'API .NET · crear orden', nivel: 1, inicio: 6, ancho: 90, color: 'blue' },
+        { etiqueta: 'SQL Server · guardar orden', nivel: 2, inicio: 12, ancho: 34, color: 'purple' },
+        { etiqueta: 'Impresora térmica · comprobante', nivel: 2, inicio: 50, ancho: 40, color: 'accent' },
       ],
       nota: 'ilustrativo · sin datos reales',
     },

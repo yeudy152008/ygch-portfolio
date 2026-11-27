@@ -4,11 +4,11 @@ import type { ProyectoDestacado } from '../data/proyectos';
 
 interface Props {
   proyecto: ProyectoDestacado;
-  invertido?: boolean; // true = gráfico a la izquierda
+  invertido?: boolean; // true = traza a la izquierda
 }
 
 const { proyecto: p, invertido = false } = Astro.props;
-const v = p.visual;
+const t = p.traza;
 ---
 
 <article class:list={['destacado', 'card', { invertido }]}>
@@ -23,59 +23,21 @@ const v = p.visual;
   </div>
 
   <div class="visual mono">
-    <p class="vtitulo">{v.titulo}</p>
+    <p class="vtitulo">{t.titulo}</p>
 
-    {v.tipo === 'traza' && (
-      <div class="spans">
-        {v.spans.map((s) => (
-          <div class="span" style={`padding-left: ${s.sangria}%`}>
-            <span>{s.etiqueta}</span>
-            <div class="barra" style={`width: ${s.ancho}%; background: var(--${s.color})`} />
-          </div>
-        ))}
-      </div>
-    )}
-
-    {v.tipo === 'sesion' && (
-      <>
-        <ol class="pasos">
-          {v.pasos.map((paso, i) => (
-            <li style={`--c: var(--${paso.color})`}>
-              <span class="num">{i + 1}</span>{paso.etiqueta}
-            </li>
-          ))}
-        </ol>
-        <div class="bitacora">
-          <span class="consulta">{v.consulta}</span>
-          {v.logs.map((l) => (
-            <span class="log">
-              <span style={`color: var(--${l.color})`}>{l.nivel}</span> {l.texto}
-            </span>
-          ))}
+    <div class="spans">
+      {t.spans.map((s) => (
+        <div class="span">
+          <span style={`padding-left: ${s.nivel * 14}px`}>{s.etiqueta}</span>
+          <div
+            class="barra"
+            style={`margin-left: ${s.inicio}%; width: ${s.ancho}%; background: var(--${s.color})`}
+          />
         </div>
-      </>
-    )}
+      ))}
+    </div>
 
-    {v.tipo === 'orden' && (
-      <>
-        <ol class="pasos">
-          {v.pasos.map((paso, i) => (
-            <li style={`--c: var(--${paso.color})`}>
-              <span class="num">{i + 1}</span>{paso.etiqueta}
-            </li>
-          ))}
-        </ol>
-        <div class="comprobante">
-          <span class="ctitulo">— comprobante de servicio —</span>
-          {v.comprobante.map((c) => (
-            <span class="cfila"><span class="ck">{c.k}</span><span>{c.v}</span></span>
-          ))}
-          <span class="ccorte" aria-hidden="true"></span>
-        </div>
-      </>
-    )}
-
-    <p class="vnota">{v.nota}</p>
+    <p class="vnota">{t.nota}</p>
   </div>
 
   <DiagramaArquitectura diagrama={p.diagrama} />
@@ -107,62 +69,17 @@ const v = p.visual;
     padding: 28px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     font-size: 12px;
     color: var(--text-2);
   }
-  /* Versión espejo: el gráfico va primero (a la izquierda) */
+  /* Versión espejo: la traza va primero (a la izquierda) */
   .invertido .visual { order: -1; border-left: none; border-right: 1px solid var(--border); }
 
   .vtitulo, .vnota { color: var(--muted); }
 
-  /* Traza */
+  /* Cascada de la traza */
   .spans { display: flex; flex-direction: column; gap: 10px; }
-  .span { display: flex; flex-direction: column; gap: 3px; }
-  .barra { height: 10px; border-radius: 3px; }
-
-  /* Sesión segura */
-  .pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .pasos li { display: flex; gap: 10px; align-items: center; }
-  .num {
-    width: 22px;
-    height: 22px;
-    flex: none;
-    border-radius: 6px;
-    border: 1px solid var(--c);
-    color: var(--c);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .bitacora {
-    background: var(--bg);
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    overflow-x: auto;
-  }
-  .consulta { color: var(--muted); }
-
-  /* Comprobante térmico de ejemplo */
-  .comprobante {
-    align-self: flex-start;
-    width: 100%;
-    max-width: 260px;
-    background: var(--bg);
-    border: 1px dashed #3A4555;
-    border-radius: 4px;
-    padding: 12px 14px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .ctitulo { color: var(--muted); text-align: center; margin-bottom: 4px; }
-  .cfila { display: flex; justify-content: space-between; gap: 12px; }
-  .ck { color: var(--muted); }
-  .ccorte { margin-top: 6px; border-top: 1px dashed #3A4555; }
-  .log { white-space: nowrap; }
+  .span { display: flex; flex-direction: column; gap: 4px; }
+  .barra { height: 10px; border-radius: 3px; min-width: 6px; }
 </style>
