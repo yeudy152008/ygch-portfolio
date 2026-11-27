@@ -74,6 +74,15 @@ const dibujos: Record<string, { viewBox: string; svg: string }> = {
   },
 };
 
+// Escudo de certificación (diseño propio, sin logos de terceros)
+dibujos.escudo = {
+  viewBox: '0 0 120 140',
+  svg: `
+    <path d="M60 8l44 16v38c0 30-20 52-44 66C36 114 16 92 16 62V24z" stroke="${A}" stroke-width="1.6"/>
+    <path d="M60 20l32 12v30c0 23-15 40-32 51-17-11-32-28-32-51V32z" stroke="${M}" stroke-width="1.2" stroke-dasharray="4 5"/>
+    <path d="M44 66l11 11 22-24" stroke="${V}" stroke-width="3"/>`,
+};
+
 const d = dibujos[nombre];
 ---
 

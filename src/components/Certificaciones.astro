@@ -1,0 +1,114 @@
+---
+import Ilustracion from './Ilustracion.astro';
+import { principal, tecnicas, comerciales } from '../data/certificaciones';
+---
+
+<section id="certificaciones" class="seccion">
+  <div class="container bloque">
+    <div>
+      <p class="section-label">03 · certificaciones</p>
+      <h2 class="section-title">Certificaciones</h2>
+    </div>
+
+    <div class="fila">
+      <!-- Certificación principal -->
+      <a class="principal card" href={principal.url} target="_blank" rel="noopener">
+        <Ilustracion nombre="escudo" class="escudo" />
+        <div class="ptexto">
+          <p class="tipo mono"><span class="ok">● {principal.tipo}</span></p>
+          <h3>{principal.nombre}</h3>
+          <p class="emisor">Emitida por {principal.emisor}</p>
+          <p class="verificar mono">verificar en Credly ↗</p>
+        </div>
+      </a>
+
+      <!-- Insignias -->
+      <div class="grupos">
+        <div class="grupo">
+          <p class="gtitulo mono">técnicas</p>
+          {tecnicas.map((c) => (
+            <a class="insignia" href={c.url} target="_blank" rel="noopener">
+              <span class="check" aria-hidden="true">✓</span>
+              <span class="itexto">
+                <span class="nombre">{c.nombre}</span>
+                <span class="tipo mono">{c.emisor} · {c.tipo}</span>
+              </span>
+              <span class="flecha mono" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="grupo">
+          <p class="gtitulo mono">comerciales</p>
+          {comerciales.map((c) => (
+            <a class="insignia" href={c.url} target="_blank" rel="noopener">
+              <span class="check" aria-hidden="true">✓</span>
+              <span class="itexto">
+                <span class="nombre">{c.nombre}</span>
+                <span class="tipo mono">{c.emisor} · {c.tipo}</span>
+              </span>
+              <span class="flecha mono" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccion { border-top: 1px solid var(--border-soft); }
+  .bloque { display: flex; flex-direction: column; gap: 36px; padding-block: 88px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+
+  /* Tarjeta principal */
+  .principal {
+    flex: 1 1 360px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    color: var(--text);
+  }
+  .principal:hover { color: var(--text); border-color: rgba(61, 220, 151, 0.4); }
+  .principal :global(.escudo) { width: 110px; height: auto; flex: none; }
+  .ptexto { display: flex; flex-direction: column; gap: 8px; }
+  .tipo { font-size: 12px; color: var(--muted); }
+  .ok { color: var(--accent); }
+  h3 { font-size: 26px; }
+  .emisor { color: var(--text-3); font-size: 15px; }
+  .verificar { margin-top: 6px; font-size: 13px; color: var(--accent); }
+
+  /* Insignias */
+  .grupos { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .grupo { display: flex; flex-direction: column; gap: 8px; }
+  .gtitulo { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .insignia {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+  }
+  .insignia:hover { color: var(--text); border-color: rgba(61, 220, 151, 0.4); }
+  .check {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 8px;
+    border: 1px solid rgba(61, 220, 151, 0.35);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .itexto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .nombre { font-weight: 600; font-size: 15px; }
+  .flecha { color: var(--muted); font-size: 13px; }
+</style>
