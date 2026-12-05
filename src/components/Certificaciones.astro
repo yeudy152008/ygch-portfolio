@@ -1,6 +1,6 @@
 ---
 import Ilustracion from './Ilustracion.astro';
-import { principal, tecnicas, comerciales } from '../data/certificaciones';
+import { principal, secundaria, tecnicas, comerciales } from '../data/certificaciones';
 ---
 
 <section id="certificaciones" class="seccion">
@@ -11,16 +11,28 @@ import { principal, tecnicas, comerciales } from '../data/certificaciones';
     </div>
 
     <div class="fila">
-      <!-- Certificación principal -->
-      <a class="principal card" href={principal.url} target="_blank" rel="noopener">
-        <Ilustracion nombre="escudo" class="escudo" />
-        <div class="ptexto">
-          <p class="tipo mono"><span class="ok">● {principal.tipo}</span></p>
-          <h3>{principal.nombre}</h3>
-          <p class="emisor">Emitida por {principal.emisor}</p>
-          <p class="verificar mono">verificar en Credly ↗</p>
-        </div>
-      </a>
+      <div class="columna">
+        <!-- Certificación principal -->
+        <a class="principal card" href={principal.url} target="_blank" rel="noopener">
+          <Ilustracion nombre="escudo" class="escudo" />
+          <div class="ptexto">
+            <p class="tipo mono"><span class="ok">● {principal.tipo}</span></p>
+            <h3>{principal.nombre}</h3>
+            <p class="emisor">Emitida por {principal.emisor}</p>
+            <p class="verificar mono">verificar en Credly ↗</p>
+          </div>
+        </a>
+
+        <!-- Segunda certificación -->
+        <a class="secundaria card" href={secundaria.url} target="_blank" rel="noopener">
+          <Ilustracion nombre="escudo" class="escudo-chico" />
+          <div class="ptexto">
+            <p class="tipo mono"><span class="ok">● {secundaria.tipo}</span></p>
+            <p class="snombre">{secundaria.nombre}</p>
+            <p class="verificar mono">verificar en Credly ↗</p>
+          </div>
+        </a>
+      </div>
 
       <!-- Insignias -->
       <div class="grupos">
@@ -61,9 +73,12 @@ import { principal, tecnicas, comerciales } from '../data/certificaciones';
   .bloque { display: flex; flex-direction: column; gap: 36px; padding-block: 88px; }
   .fila { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
 
+  /* Columna izquierda: principal + secundaria */
+  .columna { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
+
   /* Tarjeta principal */
   .principal {
-    flex: 1 1 360px;
+    flex: 1;
     padding: 32px;
     display: flex;
     flex-direction: column;
@@ -80,6 +95,20 @@ import { principal, tecnicas, comerciales } from '../data/certificaciones';
   h3 { font-size: 26px; }
   .emisor { color: var(--text-3); font-size: 15px; }
   .verificar { margin-top: 6px; font-size: 13px; color: var(--accent); }
+
+  /* Tarjeta secundaria (más discreta, en horizontal) */
+  .secundaria {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--text);
+  }
+  .secundaria:hover { color: var(--text); border-color: rgba(61, 220, 151, 0.4); }
+  .secundaria :global(.escudo-chico) { width: 52px; height: auto; flex: none; }
+  .secundaria .ptexto { gap: 2px; }
+  .snombre { font-family: var(--font-head); font-size: 18px; font-weight: 600; }
+  .secundaria .verificar { margin-top: 2px; font-size: 12px; }
 
   /* Insignias */
   .grupos { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }

@@ -5,7 +5,7 @@ export const stack = [
     icono: 'pulse',
     ilustracion: 'observabilidad',
     items: [
-      'Dynatrace (certificación Associate)', 'DQL', 'Dashboards', 'RUM', 'Trazas distribuidas',
+      'Dynatrace (certificación Professional)', 'DQL', 'Dashboards', 'RUM', 'Trazas distribuidas',
       'Alertas y workflows', 'Site Reliability Guardian', 'Business Events',
       'Análisis de incidentes (RCA)',
     ],

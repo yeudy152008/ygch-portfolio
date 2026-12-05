@@ -8,6 +8,14 @@ export interface Certificacion {
 
 // Certificación principal (se muestra destacada)
 export const principal: Certificacion = {
+  nombre: 'Dynatrace Administration Professional',
+  emisor: 'Dynatrace',
+  tipo: 'certificación profesional',
+  url: 'https://www.credly.com/badges/08ab9fde-2aee-4662-87bb-568dd0858eb9/public_url',
+};
+
+// Segunda certificación (tarjeta más pequeña, debajo de la principal)
+export const secundaria: Certificacion = {
   nombre: 'Dynatrace Associate',
   emisor: 'Dynatrace',
   tipo: 'certificación de plataforma',
